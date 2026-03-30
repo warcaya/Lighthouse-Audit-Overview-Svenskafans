@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Svenskafans.com — Lighthouse Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #111827; color: #e2e8f0; line-height: 1.6; }
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h3 { font-size: 15px; font-weight: 600; color: #f1f5f9; margin-bottom: .6rem; }
+  .sl { font-size: 11px; font-weight: 600; letter-spacing: .07em; color: #64748b; text-transform: uppercase; margin-bottom: .5rem; }
+  .box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+  .mt { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .mt th { text-align: left; font-weight: 600; font-size: 12px; color: #94a3b8; padding: 6px 8px; border-bottom: 1px solid #334155; }
+  .mt td { padding: 7px 8px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
+  .mt tr:last-child td { border-bottom: none; }
+  .bad { color: #f87171; font-weight: 600; }
+  .ok  { color: #fbbf24; font-weight: 600; }
+  .good{ color: #4ade80; font-weight: 600; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .pill-red  { background: #450a0a; color: #f87171; }
+  .pill-amber{ background: #431407; color: #fbbf24; }
+  .pill-green{ background: #052e16; color: #4ade80; }
+  .pill-blue { background: #0c1a35; color: #60a5fa; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .card { background: #1e293b; border-radius: 8px; padding: .85rem 1rem; }
+  .card .lbl { font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+  .card .val { font-size: 22px; font-weight: 700; }
+  .card .sub { font-size: 11px; color: #475569; margin-top: 2px; }
+  .score-red   { color: #f87171; }
+  .score-amber { color: #fbbf24; }
+  .score-green { color: #4ade80; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .chart-title { font-size: 13px; font-weight: 600; color: #94a3b8; margin-bottom: .75rem; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid #334155; background: transparent; color: #94a3b8; cursor: pointer; transition: all .15s; }
+  .tab:hover { border-color: #60a5fa; color: #60a5fa; }
+  .tab.active { background: #1d4ed8; color: #bfdbfe; border-color: transparent; }
+  .tp { display: none; }
+  .tp.active { display: block; }
+  .ai { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #1e293b; }
+  .ai:last-child { border-bottom: none; }
+  .an { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .an.p1 { background: #450a0a; color: #f87171; }
+  .an.p2 { background: #431407; color: #fbbf24; }
+  .an.p3 { background: #0c1a35; color: #60a5fa; }
+  .at { font-size: 13px; font-weight: 600; color: #f1f5f9; margin-bottom: 2px; }
+  .ad { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+  .am { font-size: 11px; color: #475569; margin-top: 3px; }
+  .br { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .bl { min-width: 130px; color: #94a3b8; text-align: right; white-space: nowrap; }
+  .bt { flex: 1; height: 8px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+  .bf { height: 100%; border-radius: 4px; }
+  .bv { min-width: 60px; color: #e2e8f0; font-weight: 600; font-size: 11px; }
+  .ub { font-size: 11px; color: #475569; font-family: monospace; background: #1e293b; padding: 2px 6px; border-radius: 4px; }
+  .callout { background: #431407; border: 1px solid #92400e; border-radius: 8px; padding: .75rem 1rem; font-size: 12px; color: #fcd34d; margin-bottom: 1rem; line-height: 1.5; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #94a3b8; margin-bottom: .75rem; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .ld { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  code { background: #0f172a; padding: 1px 5px; border-radius: 4px; font-size: 11px; color: #7dd3fc; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="sl">Lighthouse Audit — Svenskafans.com</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;">
+      <span class="ub">/intervju-gabriel-ersoy… (run1)</span>
+      <span class="ub">/spurs-redaktoren… (run2)</span>
+      <span class="ub">/fotboll/lag/ifkgoteborg/forum (run3)</span>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lbl">Performance</div><div class="val score-red">35 / 39 / 34</div><div class="sub">Avg: 36 — Critical</div></div>
+      <div class="card"><div class="lbl">Accessibility</div><div class="val score-amber">73 / 73 / 75</div><div class="sub">Avg: 74 — Needs work</div></div>
+      <div class="card"><div class="lbl">Best Practices</div><div class="val score-red">54 / 54 / 50</div><div class="sub">Avg: 53 — Critical</div></div>
+      <div class="card"><div class="lbl">SEO</div><div class="val score-amber">92 / 92 / 77</div><div class="sub">Avg: 87 — Forum page lags</div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="sw('perf',this)">Performance</button>
+    <button class="tab" onclick="sw('acc',this)">Accessibility</button>
+    <button class="tab" onclick="sw('bp',this)">Best Practices</button>
+    <button class="tab" onclick="sw('seo',this)">SEO</button>
+    <button class="tab" onclick="sw('actions',this)">Action Plan</button>
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div id="tab-perf" class="tp active">
+    <div class="chart-row">
+      <div class="box">
+        <div class="chart-title">Core Web Vitals — all runs</div>
+        <div style="position:relative;height:220px;"><canvas id="cwvChart"></canvas></div>
+      </div>
+      <div class="box">
+        <div class="chart-title">JS execution time by source (run1)</div>
+        <div style="position:relative;height:220px;"><canvas id="jsChart"></canvas></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="chart-title">Detailed metric comparison</div>
+      <table class="mt">
+        <thead><tr><th>Metric</th><th>Run 1 (article)</th><th>Run 2 (article)</th><th>Run 3 (forum)</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td>First Contentful Paint</td><td class="ok">2.5 s</td><td class="good">2.0 s</td><td class="ok">2.8 s</td><td>≤ 1.8 s</td></tr>
+          <tr><td>Largest Contentful Paint</td><td class="bad">6.1 s</td><td class="bad">5.3 s</td><td class="bad">6.0 s</td><td>≤ 2.5 s</td></tr>
+          <tr><td>Total Blocking Time</td><td class="bad">10,520 ms</td><td class="bad">15,600 ms</td><td class="bad">13,320 ms</td><td>≤ 200 ms</td></tr>
+          <tr><td>Cumulative Layout Shift</td><td class="good">0.038</td><td class="good">0.038</td><td class="good">0.001</td><td>≤ 0.1</td></tr>
+          <tr><td>Speed Index</td><td class="bad">16.2 s</td><td class="bad">16.2 s</td><td class="bad">15.2 s</td><td>≤ 3.4 s</td></tr>
+          <tr><td>Time to Interactive</td><td class="bad">55.6 s</td><td class="bad">50.2 s</td><td class="bad">46.9 s</td><td>≤ 3.8 s</td></tr>
+          <tr><td>Server Response (TTFB)</td><td class="good">140 ms</td><td class="good">100 ms</td><td class="ok">430 ms</td><td>≤ 600 ms</td></tr>
+          <tr><td>Total Page Weight</td><td class="bad">8,621 KB</td><td class="bad">6,935 KB</td><td class="bad">6,847 KB</td><td>≤ 1,600 KB</td></tr>
+          <tr><td>Unused JavaScript</td><td class="bad">1,016 KB</td><td class="bad">1,057 KB</td><td class="bad">905 KB</td><td>Minimize</td></tr>
+          <tr><td>JS Bootup Time</td><td class="bad">23.9 s</td><td class="bad">26.6 s</td><td class="bad">24.8 s</td><td>≤ 2 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <div class="chart-title">Top JS offenders — blocking time</div>
+      <div class="br"><div class="bl">BetterCollective CDN</div><div class="bt"><div class="bf" style="width:80%;background:#f87171;"></div></div><div class="bv">~13.5 s avg</div></div>
+      <div class="br"><div class="bl">Own page JS</div><div class="bt"><div class="bf" style="width:60%;background:#f87171;"></div></div><div class="bv">~7.3 s avg</div></div>
+      <div class="br"><div class="bl">Admedo tracker</div><div class="bt"><div class="bf" style="width:45%;background:#fbbf24;"></div></div><div class="bv">~5.1 s avg</div></div>
+      <div class="br"><div class="bl">Cadmus (script.ac)</div><div class="bt"><div class="bf" style="width:22%;background:#fbbf24;"></div></div><div class="bv">~1.9 s avg</div></div>
+      <div class="br"><div class="bl">Marfeel SDK</div><div class="bt"><div class="bf" style="width:13%;background:#64748b;"></div></div><div class="bv">~1.3 s avg</div></div>
+      <div class="br"><div class="bl">Microsoft Clarity</div><div class="bt"><div class="bf" style="width:12%;background:#64748b;"></div></div><div class="bv">~1.3 s avg</div></div>
+      <div class="br"><div class="bl">Google Pub Ads</div><div class="bt"><div class="bf" style="width:10%;background:#64748b;"></div></div><div class="bv">~1.0 s avg</div></div>
+      <div class="br"><div class="bl">Viralize (video)</div><div class="bt"><div class="bf" style="width:9%;background:#64748b;"></div></div><div class="bv">~0.9 s avg</div></div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBILITY -->
+  <div id="tab-acc" class="tp">
+    <div class="box">
+      <div class="chart-title">Accessibility failures — consistent across all 3 runs</div>
+      <table class="mt">
+        <thead><tr><th>Issue</th><th>Run 1</th><th>Run 2</th><th>Run 3</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>Color contrast failures</td><td class="bad">32 elements</td><td class="bad">32 elements</td><td class="bad">111 elements</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>Buttons without accessible name</td><td class="bad">5 buttons</td><td class="bad">4 buttons</td><td class="bad">30 buttons</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>Images without alt text</td><td class="bad">5 images</td><td class="bad">5 images</td><td class="bad">5 images</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>iframes without title</td><td class="bad">3 iframes</td><td class="bad">3 iframes</td><td class="bad">4 iframes</td><td><span class="pill pill-amber">High</span></td></tr>
+          <tr><td>meta viewport blocks zoom</td><td class="bad">Yes</td><td class="bad">Yes</td><td class="bad">Yes</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>Select without label</td><td class="bad">1 element</td><td class="bad">1 element</td><td class="bad">1 element</td><td><span class="pill pill-amber">High</span></td></tr>
+          <tr><td>Heading order broken</td><td class="bad">Yes</td><td class="bad">Yes</td><td class="good">Pass</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td>Links without descriptive text</td><td class="good">Pass</td><td class="good">Pass</td><td class="bad">1 link</td><td><span class="pill pill-amber">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <div class="chart-title">Root causes identified in the markup</div>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">!</div><div><div class="at">Navigation links: <code>text-white uppercase</code> on dark bg has insufficient contrast</div><div class="ad">Links like /livescore, /tabeller, /spelschema fail WCAG AA. Darken the background or use a darker text color (ratio must exceed 4.5:1).</div></div></li>
+        <li class="ai"><div class="an p1">!</div><div><div class="at">Social share buttons: <code>react-share__ShareButton</code> has no accessible label</div><div class="ad">All share buttons are icon-only with no <code>aria-label</code>. Add <code>aria-label="Share on Twitter"</code> etc. to each button.</div></div></li>
+        <li class="ai"><div class="an p1">!</div><div><div class="at"><code>maximum-scale=1</code> in viewport meta prevents zoom</div><div class="ad">Current: <code>width=device-width, initial-scale=1, maximum-scale=1</code>. Change to <code>maximum-scale=5</code> or remove the attribute. Violates WCAG 1.4.4.</div></div></li>
+        <li class="ai"><div class="an p2">!</div><div><div class="at">Ad-injected iframes (SmartAdServer) have no title attribute</div><div class="ad">Ad sync iframes from <code>csync-global.smartadserver.com</code> should carry <code>title="Advertisement"</code> or <code>aria-hidden="true"</code>.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BEST PRACTICES -->
+  <div id="tab-bp" class="tp">
+    <div class="box">
+      <div class="chart-title">Best practices failures</div>
+      <table class="mt">
+        <thead><tr><th>Issue</th><th>Run 1</th><th>Run 2</th><th>Run 3</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Third-party cookies</td><td class="bad">191 cookies</td><td class="bad">152 cookies</td><td class="bad">153 cookies</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>Console errors</td><td class="bad">18 errors</td><td class="bad">9 errors</td><td class="bad">8 errors</td><td><span class="pill pill-red">Critical</span></td></tr>
+          <tr><td>Deprecated APIs</td><td class="bad">2 (Topics, AttributionReporting)</td><td class="bad">2</td><td class="bad">2</td><td><span class="pill pill-amber">High</span></td></tr>
+          <tr><td>Back/forward cache blocked</td><td class="bad">1 reason</td><td class="bad">4 reasons</td><td class="bad">8 reasons</td><td><span class="pill pill-amber">High</span></td></tr>
+          <tr><td>Resources on HTTP/1.1</td><td class="bad">18 resources</td><td class="bad">18 resources</td><td class="bad">10 resources</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td>Forced reflow</td><td class="bad">Yes</td><td class="bad">Yes</td><td class="bad">Yes</td><td><span class="pill pill-amber">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <div class="chart-title">Key offenders</div>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">!</div><div><div class="at">150–190 third-party cookies per page load</div><div class="ad">Sources: Google reCAPTCHA, Newsroom.bi, Admedo, Marfeel, SmartAdServer, Viralize. CMP consent must gate these. GDPR compliance at risk.</div></div></li>
+        <li class="ai"><div class="an p1">!</div><div><div class="at">Deprecated APIs: Topics API &amp; AttributionReporting</div><div class="ad">Called from <code>edge.aditude.io/prebid/9.19.0.js</code> (Topics) and <code>cadmus.script.ac</code> (AttributionReporting). Notify vendors to update SDKs immediately.</div></div></li>
+        <li class="ai"><div class="an p2">!</div><div><div class="at">SmartAdServer sync calls use HTTP/1.1 (not HTTP/2)</div><div class="ad">18 resources from <code>csync-eu.smartadserver.com</code> use HTTP/1.1. Forces sequential request queuing. Request HTTP/2 from SmartAdServer support.</div></div></li>
+        <li class="ai"><div class="an p2">!</div><div><div class="at">Back/forward cache blocked — 8 reasons on forum page</div><div class="ad">Remove <code>no-store</code> from pages that don't need it. Replace <code>unload</code> event listeners with <code>pagehide</code> or <code>visibilitychange</code>.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div id="tab-seo" class="tp">
+    <div class="box">
+      <div class="chart-title">SEO comparison</div>
+      <table class="mt">
+        <thead><tr><th>Audit</th><th>Run 1 (article)</th><th>Run 2 (article)</th><th>Run 3 (forum)</th></tr></thead>
+        <tbody>
+          <tr><td>Overall SEO Score</td><td class="good">92</td><td class="good">92</td><td class="bad">77</td></tr>
+          <tr><td>Meta description</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td><td class="bad">✗ Missing</td></tr>
+          <tr><td>Descriptive link text</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td><td class="bad">✗ 1 generic link</td></tr>
+          <tr><td>Viewport configured</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td></tr>
+          <tr><td>Document title</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td></tr>
+          <tr><td>Robots.txt</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td><td class="good">✓ Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <div class="chart-title">Indirect SEO risks from performance</div>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">!</div><div><div class="at">Core Web Vitals are below Google's ranking thresholds</div><div class="ad">LCP of 5–6 s (target ≤ 2.5 s) and TTI of 47–56 s are direct Google ranking signals. Pages with poor CWV are demoted in mobile search.</div></div></li>
+        <li class="ai"><div class="an p1">!</div><div><div class="at">Forum page (/fotboll/lag/ifkgoteborg/forum) is missing meta description</div><div class="ad">Add a dynamic, content-relevant description (120–155 chars) for every forum page via Next.js <code>generateMetadata()</code>.</div></div></li>
+        <li class="ai"><div class="an p2">!</div><div><div class="at">One link on the forum page uses generic/empty anchor text</div><div class="ad">Replace generic anchors with keyword-rich descriptive text that tells both users and crawlers what the linked page is about.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ACTION PLAN -->
+  <div id="tab-actions" class="tp">
+    <div style="margin-bottom:1rem;">
+      <div class="legend">
+        <span><span class="ld" style="background:#f87171;"></span>P1 — Critical (do first)</span>
+        <span><span class="ld" style="background:#fbbf24;"></span>P2 — High impact</span>
+        <span><span class="ld" style="background:#60a5fa;"></span>P3 — Improvements</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Performance — JavaScript &amp; Loading</h3>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">1</div><div><div class="at">Defer or lazy-load all ad network scripts</div><div class="ad">Admedo (~5s), Marfeel, Cadmus, Viralize, GPT load synchronously. Use <code>async</code>/<code>defer</code> + IntersectionObserver for below-fold slots. Enable GPT lazy loading API (<code>googletag.pubads().enableLazyLoad()</code>).</div><div class="am">Estimated TBT improvement: 6,000–10,000 ms</div></div></li>
+        <li class="ai"><div class="an p1">2</div><div><div class="at">Reduce BetterCollective CDN bundle (11–17s exec)</div><div class="ad">Single largest offender. Code-split by route, tree-shake unused exports. Set <code>max-age=31536000</code> + content hash in filename. Current CDN TTL is only 3,600s.</div><div class="am">Estimated savings: 8–12 s JS execution</div></div></li>
+        <li class="ai"><div class="an p1">3</div><div><div class="at">Remove unused JavaScript (1,016 KB avg)</div><div class="ad">reCAPTCHA (~172 KB) — load only on comment pages. Prebid.js (~84 KB) — load post-consent only. IMA3 SDK (~107 KB) — lazy-load when video is in viewport. GTM (~61 KB) — audit firing rules per page type.</div><div class="am">Estimated savings: 900–1,050 KB unused JS</div></div></li>
+        <li class="ai"><div class="an p1">4</div><div><div class="at">Replace legacy JavaScript transpilation</div><div class="ad">~77 KB of unnecessary polyfills. Set <code>browserslist</code> to target ES2017+ in Babel/SWC config. Consider <code>module/nomodule</code> pattern to serve modern JS to modern browsers only.</div><div class="am">Estimated savings: 77 KB per page</div></div></li>
+        <li class="ai"><div class="an p2">5</div><div><div class="at">Fix font display — add font-display: swap (Est. 280 ms savings)</div><div class="ad">Add <code>font-display: swap</code> to all @font-face. Pliing font has TTL=0 — request cache headers. Add <code>&lt;link rel="preload" as="font" crossorigin&gt;</code> in document head.</div><div class="am">Est. savings: 280 ms render blocking</div></div></li>
+        <li class="ai"><div class="an p2">6</div><div><div class="at">Investigate and fix forced reflow</div><div class="ad">Use Chrome DevTools Performance panel to identify scripts that read layout properties (e.g. <code>offsetHeight</code>) after writing DOM styles. Batch reads/writes using <code>requestAnimationFrame</code> or FastDOM.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Performance — Images &amp; Caching</h3>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">7</div><div><div class="at">Optimize ad-injected images (501 KB waste from mediago.io)</div><div class="ad">Enforce creative size limits in GAM/GPT via <code>maxSize</code> on ad slots. Reject oversized creatives. All ad images should be served in WebP at appropriate dimensions for the slot size.</div><div class="am">Est. savings: 500+ KB per page</div></div></li>
+        <li class="ai"><div class="an p2">8</div><div><div class="at">Improve cache policies for third-party scripts</div><div class="ad">Facebook Pixel has 20-min TTL — consider self-hosting. Cadmus script has 10-min TTL. For first-party static assets, ensure <code>Cache-Control: public, max-age=31536000, immutable</code>.</div><div class="am">Est. savings: 1,375–2,113 KB per repeat visit</div></div></li>
+        <li class="ai"><div class="an p2">9</div><div><div class="at">Serve own images in correct dimensions &amp; modern formats</div><div class="ad">Use Next.js <code>&lt;Image&gt;</code> component with explicit <code>width</code>, <code>height</code>, and <code>sizes</code> props for all editorial images to enable automatic WebP conversion and responsive srcset.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Accessibility</h3>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">10</div><div><div class="at">Fix viewport meta to allow user zoom</div><div class="ad">Change to <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Removing <code>maximum-scale=1</code> re-enables pinch-to-zoom. Verify no layout breaks at 2×–5× zoom.</div></div></li>
+        <li class="ai"><div class="an p1">11</div><div><div class="at">Fix color contrast across navigation and text</div><div class="ad">32 nav link elements fail WCAG AA (4.5:1 required). The <code>text-white</code> class on the nav background is the root issue. Use WebAIM Contrast Checker to verify the fix. Forum page had 111 failing elements.</div></div></li>
+        <li class="ai"><div class="an p1">12</div><div><div class="at">Add aria-label to all icon-only buttons</div><div class="ad">All <code>react-share__ShareButton</code> components need an <code>aria-label</code> prop. The forum page has 30 buttons without labels. Add <code>eslint-plugin-jsx-a11y</code> rule <code>button-has-content</code> to CI.</div></div></li>
+        <li class="ai"><div class="an p2">13</div><div><div class="at">Add alt text to all images</div><div class="ad">Tracking pixel images (1×1px) should use <code>alt=""</code> and <code>role="presentation"</code>. Editorial images need descriptive alt text. Enforce with ESLint at build time.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Best Practices &amp; SEO</h3>
+      <ul style="list-style:none;">
+        <li class="ai"><div class="an p1">14</div><div><div class="at">Audit and reduce third-party cookies (150–190 per page)</div><div class="ad">Map all cookie-setting domains to their purpose. Ensure CMP gates non-essential cookies behind explicit consent. Browsers phasing out third-party cookies will silently break ad revenue tracking.</div></div></li>
+        <li class="ai"><div class="an p1">15</div><div><div class="at">Fix console errors (8–18 per page load)</div><div class="ad">Update Sentry from 5.5.0 to current version (7.x+). Resolve each error category: null reference errors, failed fetch calls, and missing DOM elements should all be investigated and fixed.</div></div></li>
+        <li class="ai"><div class="an p2">16</div><div><div class="at">Request vendor SDK updates (Topics API + AttributionReporting)</div><div class="ad">Contact Aditude (prebid fork) to update away from deprecated Topics API. Contact Cadmus to update away from AttributionReporting. Add deprecation checks to monthly vendor review process.</div></div></li>
+        <li class="ai"><div class="an p3">17</div><div><div class="at">Add meta description to all forum/category pages</div><div class="ad">Forum template at <code>/fotboll/lag/{team}/forum</code> does not output a meta description. Add dynamic generation in Next.js <code>generateMetadata()</code>. This is a fast SEO win — SEO score drops from 92 to 77 without it.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="chart-title">Estimated impact summary</div>
+      <div class="br"><div class="bl">TBT</div><div class="bt"><div class="bf" style="width:90%;background:#f87171;"></div></div><div class="bv">→ target &lt;200ms</div></div>
+      <div class="br"><div class="bl">LCP</div><div class="bt"><div class="bf" style="width:70%;background:#f87171;"></div></div><div class="bv">→ target &lt;2.5s</div></div>
+      <div class="br"><div class="bl">Page weight</div><div class="bt"><div class="bf" style="width:85%;background:#fbbf24;"></div></div><div class="bv">−2,000–4,000 KB</div></div>
+      <div class="br"><div class="bl">Accessibility</div><div class="bt"><div class="bf" style="width:55%;background:#60a5fa;"></div></div><div class="bv">73 → ~90+</div></div>
+      <div class="br"><div class="bl">Best Practices</div><div class="bt"><div class="bf" style="width:60%;background:#60a5fa;"></div></div><div class="bv">53 → ~80+</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function sw(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tp').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+const gridC = 'rgba(255,255,255,0.07)';
+const lblC  = '#64748b';
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+Chart.defaults.font.size = 12;
+
+new Chart(document.getElementById('cwvChart'), {
+  type: 'bar',
+  data: {
+    labels: ['FCP (s)', 'LCP (s)', 'Speed Index (s)', 'TTI (s)'],
+    datasets: [
+      { label: 'Run 1', data: [2.5, 6.1, 16.2, 55.6], backgroundColor: '#3266ad' },
+      { label: 'Run 2', data: [2.0, 5.3, 16.2, 50.2], backgroundColor: '#64748b' },
+      { label: 'Run 3', data: [2.8, 6.0, 15.2, 46.9], backgroundColor: '#f4a261' },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: true, labels: { color: lblC, boxWidth: 10, font: { size: 11 } } } },
+    scales: {
+      x: { ticks: { color: lblC, autoSkip: false }, grid: { color: gridC } },
+      y: { ticks: { color: lblC }, grid: { color: gridC }, title: { display: true, text: 'seconds', color: lblC, font: { size: 11 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById('jsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['BetterColl.', 'Page JS', 'Admedo', 'Cadmus', 'Clarity', 'Marfeel', 'Pub Ads'],
+    datasets: [{
+      label: 'JS execution (ms)',
+      data: [17353, 8795, 4740, 2391, 1534, 1095, 1027],
+      backgroundColor: ['#f87171','#f87171','#fbbf24','#fbbf24','#64748b','#64748b','#64748b']
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: lblC, callback: v => (v/1000).toFixed(0)+'s' }, grid: { color: gridC } },
+      y: { ticks: { color: lblC, font: { size: 11 } }, grid: { color: gridC } }
+    }
+  }
+});
+</script>
+</body>
+</html>
